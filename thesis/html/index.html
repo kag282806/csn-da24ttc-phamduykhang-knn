@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thuật toán K-Nearest Neighbors (KNN) và ứng dụng thực tế</title>
+<style>
+body{margin:3rem auto;padding:0 1rem;max-width:43rem;color:#17253c;line-height:1.65;font:1.13rem/1.65 Georgia,serif}
+h1{line-height:1.16;font-size:clamp(1.6rem,4.6vw,2.3rem)}
+header,nav{font:1rem/1.65 system-ui,sans-serif;color:#394c68}a{color:#154d89}nav{border-top:1px solid #b8cadb;padding-top:1rem}
+</style>
+</head>
+<body><main>
+<header>Đồ án cơ sở ngành · Phạm Duy Khang · 110124090 · DA24TTC</header>
+<h1>Thuật toán K-Nearest Neighbors (KNN) và ứng dụng thực tế</h1>
+<p>Đồ án dùng bốn số đo của đài hoa và cánh hoa để phân loại ba loài Iris gồm setosa, versicolor và virginica. Với một mẫu mới, thuật toán KNN tìm K mẫu gần nhất trong tập huấn luyện rồi chọn loài nhận nhiều phiếu nhất.</p><p>Bộ dữ liệu Iris có 150 mẫu, mỗi loài có 50 mẫu. Chương trình dành 120 mẫu cho huấn luyện và giữ riêng 30 mẫu để kiểm tra. Trong mỗi lượt kiểm định chéo, chương trình chỉ dùng phần dữ liệu huấn luyện để tính trung bình và độ lệch chuẩn cho bước chuẩn hóa.</p><p>Trong các giá trị K lẻ từ 1 đến 15, K = 3 đạt độ chính xác trung bình cao nhất qua 5 phần kiểm định, ở mức 96,67%. Trên tập kiểm tra, mô hình dự đoán đúng 28 trong 30 mẫu, tương ứng 93,33%. Hai mẫu sai đều là virginica và cùng được dự đoán thành versicolor.</p><p>Kết quả này gắn với cách chia dữ liệu đã chọn. Vì tập kiểm tra chỉ có 30 mẫu, mỗi dự đoán sai làm độ chính xác thay đổi khoảng 3,33 điểm phần trăm.</p>
+<nav><a href="../pdf/110124090_PhamDuyKhang_BaoCao_KNN.pdf">Đọc báo cáo PDF</a> · <a href="../doc/110124090_PhamDuyKhang_BaoCao_KNN.docx">Báo cáo Word</a> · <a href="../doc/dcct-csn-da24ttc-110124090-phamduykhang-knn.docx">Đề cương</a> · <a href="../../slides/110124090_PhamDuyKhang_Slide_KNN.pptx">Slide</a></nav>
+</main></body></html>
