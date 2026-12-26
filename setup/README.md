@@ -1,35 +1,58 @@
-# Chạy trực tuyến trên Google Colab
+# Hướng dẫn cài đặt môi trường
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kag282806/csn-da24ttc-phamduykhang-knn/blob/main/src/demo_knn_iris.ipynb)
+## Yêu cầu
 
-Nhấn nút, chọn Runtime > Run all. Không cần tải báo cáo, dữ liệu hay chép code thủ công.
+- Python 3.12 và pip khi chạy trên máy cá nhân.
+- Trình duyệt và kết nối Internet khi dùng Google Colab.
 
-# Hướng dẫn cài đặt (Windows)
+## Cài đặt trên máy cá nhân
 
-1. Cài Python 3.12 và Visual Studio Code, chọn tùy chọn thêm Python vào PATH khi cài đặt.
-2. Mở thư mục gốc repository bằng File > Open Folder trong VS Code.
-3. Mở Terminal > New Terminal (PowerShell).
-4. Tạo môi trường ảo và cài thư viện:
+Mở Terminal trong thư mục gốc của dự án, nơi có `requirements-notebook.txt`.
+
+1. Kiểm tra Python và tạo môi trường ảo.
+
+   ```bash
+   python --version
+   python -m venv .venv
+   ```
+
+2. Cài thư viện và mở Jupyter Notebook. Chọn nhóm lệnh phù hợp với hệ điều hành.
+
+   **Windows PowerShell**
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements-notebook.txt
+   .\.venv\Scripts\python.exe -m notebook
+   ```
+
+   **macOS hoặc Linux**
+
+   ```bash
+   .venv/bin/python -m pip install -r requirements-notebook.txt
+   .venv/bin/python -m notebook
+   ```
+
+3. Trong Jupyter, mở `src/demo_knn_iris.ipynb` để dự đoán một mẫu hoa hoặc `src/knn_experiments.ipynb` để tạo lại toàn bộ biểu đồ và bảng số liệu. Chọn **Run All Cells**.
+
+## Chạy trên Google Colab
+
+Mở [bản demo](https://colab.research.google.com/github/kag282806/csn-da24ttc-phamduykhang-knn/blob/main/src/demo_knn_iris.ipynb) hoặc [bản thực nghiệm](https://colab.research.google.com/github/kag282806/csn-da24ttc-phamduykhang-knn/blob/main/src/knn_experiments.ipynb). Chọn **Runtime → Run all**. Cả hai notebook đều tự nạp dữ liệu.
+
+Trong bản demo, đến mục 5 để thay các số đo rồi chạy lại ô này. Giá trị mặc định là 5,0 cm, 3,4 cm, 1,5 cm và 0,2 cm. Cả ba láng giềng đều bỏ phiếu cho *Iris setosa*.
+
+Nếu liên kết GitHub chưa truy cập được, tải notebook về máy, chọn **File → Upload notebook** trong Colab rồi mở tệp vừa tải.
+
+## Dữ liệu và kết quả
+
+Dữ liệu Iris nằm trong scikit-learn. Chương trình chia 120 mẫu huấn luyện và 30 mẫu kiểm tra, giữ nguyên tỷ lệ các loài và dùng `random_state=42`. Kết quả tham chiếu được tạo bằng scikit-learn 1.8.0.
+
+Notebook thực nghiệm lưu 10 ảnh PNG trong `figures/` và 8 bảng CSV trong `results/`. Trên Colab, tải các tệp cần giữ từ thanh **Files** trước khi kết thúc phiên. Chạy notebook trên Colab không tự cập nhật GitHub.
+
+## Giao diện IRIS LAB trên Windows
+
+Từ thư mục gốc dự án, dùng môi trường ảo đã tạo ở trên. Có thể mở Terminal thứ hai nếu Jupyter đang chạy.
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe src/model.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-streamlit.txt
+.\.venv\Scripts\python.exe -m streamlit run src/app.py
 ```
-
-Lệnh trên gọi trực tiếp Python trong môi trường ảo, không cần thay đổi PowerShell Execution Policy.
-
-Chạy notebook: cài extension Jupyter trong VS Code, mở `src/demo_knn_iris.ipynb`, chọn kernel là Python của `.venv`, sau đó chọn Run All. Nếu thiếu thư viện kernel, chạy:
-
-```powershell
-.venv\Scripts\python.exe -m pip install ipykernel
-```
-
-Giao diện IRIS LAB tùy chọn:
-
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements-streamlit.txt
-.venv\Scripts\python.exe -m streamlit run src/app.py
-```
-
-Không cần tải dữ liệu Iris từ Internet. Giao diện sử dụng ảnh minh họa trực tuyến, nhưng mô hình không phụ thuộc vào các ảnh này.
